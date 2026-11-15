@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# market data under third-party terms (Interactive Brokers, Westmetall/LME, Yahoo) - pull with scripts/, see data/README.md
+data/ib/
+data/public/lme_*.csv
+data/public/yahoo_*.csv
+data/public/peer_info.csv
+data/public/pull_log.txt
+data/*.log
+
+# company filings as extracted text (public on SEC EDGAR / fcx.com)
+sources/
+
+# large intermediate result (all tables are in out/FCX_hedge_tables.xlsx)
+out/results.pkl
+~$*

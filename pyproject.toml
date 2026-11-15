@@ -1,0 +1,10 @@
+[project]
+name = "fcxhedge"
+version = "1.0.0"
+description = "Copper hedge for Freeport-McMoRan - Financial Products and Modeling case study"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

@@ -25,10 +25,15 @@ better off? Horizon: calendar 2027, decided in November 2026.
 
 | Output | File |
 |---|---|
+| **Walkthrough notebook: every computation step by step, Parts 1–5, outputs saved (readable on GitHub)** | `notebooks/FCX_copper_hedge_walkthrough.ipynb` |
 | Technical report, 24 pages: all analyses, tables and figures | `out/FCX_Copper_Hedge_Report.pdf` |
 | 1.5-page summary | `out/FCX_Copper_Hedge_Summary.pdf` / `.docx` |
 | Appendix: code and data | `out/FCX_Appendix_Code_and_Data.pdf` / `.docx` |
+| Analysis pathway (2-page diagram: what runs, how, how often) | `out/FCX_Analysis_Pathway.pdf` |
 | Every result table (one sheet per table) | `out/FCX_hedge_tables.xlsx` |
+| All figures as editable Excel charts (data + native chart per sheet) | `out/FCX_charts.xlsx` |
+| Copper and gold sensitivity of 2027 revenue, EBITDA, OCF (1 page; chart; Excel) | `out/FCX_Sensitivity_Copper_Gold.pdf` / `.xlsx`, `out/figs/19_sensitivity.png` |
+| Sensitivity chart options (heat matrix, price lines, hedged vs unhedged, waterfall, tornado, regions, elasticity, iso-OCF) | `out/FCX_Sensitivity_Options.pdf`, `out/figs/sens/` |
 | Figures | `out/figs/`, `out/figs_short/` |
 | Inputs with status (reported / market / derived / assumption) and source page | `fcxhedge/facts.py` |
 | Data files and sources | `data/README.md` |
@@ -49,7 +54,7 @@ better off? Horizon: calendar 2027, decided in November 2026.
 | `fcxhedge/backtest.py` | annual and layered hedge programmes 2002-2026 (what if FCX had hedged) |
 | `fcxhedge/analysis.py` | runs everything: risk attribution, strategy x ratio grid, minimum-variance ratio, balance sheet, deadweight value; writes the result tables |
 | `fcxhedge/tools.py` | SABR fit (pysabr), Breeden-Litzenberger density, model-free moments (qmoms), curve and bond analytics (FinancePy) |
-| `fcxhedge/charts.py`, `report.py`, `short.py`, `appendix.py` | figures, technical report, summary, appendix |
+| `fcxhedge/charts.py`, `report.py`, `short.py`, `appendix.py`, `pathway.py` | figures, technical report, summary, appendix, pathway diagram |
 | `scripts/` | data pulls: Interactive Brokers (read-only), US Treasury, Yahoo; PDF artefact check |
 | `tests/` | 12 automated checks |
 
@@ -62,8 +67,13 @@ python scripts/pull_ib.py                # IB futures, options, bonds (read-only
 python scripts/pull_ib_bondhist.py       # FCX bond yield history
 python run.py                            # full run, about 6 minutes, fixed seeds
 python run.py --render                   # only redraw figures and the report from out/results.pkl
+jupyter lab notebooks/FCX_copper_hedge_walkthrough.ipynb   # walkthrough of all steps (pip install jupyterlab)
 python run.py --short                    # also build the summary (PDF export needs Microsoft Word on Windows)
 python -m fcxhedge.appendix              # appendix (Word + PDF)
+python -m fcxhedge.pathway               # analysis pathway (PDF)
+python -m fcxhedge.excel_charts          # all figures as native Excel charts
+python -m fcxhedge.sensitivity           # copper/gold sensitivity page and chart
+python -m fcxhedge.sens_gallery          # eight sensitivity chart options (PDF + PNGs)
 pytest                                   # 12 checks
 ```
 
